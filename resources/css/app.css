@@ -1,0 +1,294 @@
+@import 'tailwindcss';
+
+@import 'tw-animate-css';
+
+@source '../views';
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Storefront darkness variant. Storefronts are themed by CSS variables, not
+ * the .dark class, so pages mark their root with data-site-dark="true" when
+ * the site's background is a dark color (Onyx). Light-only utility colors
+ * (red/green status text, focus hints) then get a legible partner shade via
+ * site-dark:* without hardcoding palette logic into components.
+ */
+@custom-variant site-dark (&:where([data-site-dark='true'] *));
+
+/*
+ * Native form controls follow the storefront's darkness: on dark palettes
+ * the date picker, select list and calendar icon render light-on-dark
+ * instead of the browser's default dark-on-light chrome.
+ */
+[data-site-dark='true'] {
+    color-scheme: dark;
+}
+
+@theme {
+    --font-sans:
+        'Instrument Sans', ui-sans-serif, system-ui, sans-serif,
+        'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
+        'Noto Color Emoji';
+
+    --radius-lg: var(--radius);
+    --radius-md: calc(var(--radius) - 2px);
+    --radius-sm: calc(var(--radius) - 4px);
+
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+
+    --color-card: var(--card);
+    --color-card-foreground: var(--card-foreground);
+
+    --color-popover: var(--popover);
+    --color-popover-foreground: var(--popover-foreground);
+
+    --color-primary: var(--primary);
+    --color-primary-foreground: var(--primary-foreground);
+
+    --color-secondary: var(--secondary);
+    --color-secondary-foreground: var(--secondary-foreground);
+
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
+
+    --color-accent: var(--accent);
+    --color-accent-foreground: var(--accent-foreground);
+
+    --color-destructive: var(--destructive);
+    --color-destructive-foreground: var(--destructive-foreground);
+
+    --color-border: var(--border);
+    --color-input: var(--input);
+    --color-ring: var(--ring);
+
+    --color-chart-1: var(--chart-1);
+    --color-chart-2: var(--chart-2);
+    --color-chart-3: var(--chart-3);
+    --color-chart-4: var(--chart-4);
+    --color-chart-5: var(--chart-5);
+
+    --color-sidebar: var(--sidebar);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-ring: var(--sidebar-ring);
+}
+
+/*
+ * Storefront theme tokens. The raw custom properties below fall back to a
+ * neutral palette and are overridden inline by the public layout from the
+ * shared "site" prop (palette + fonts), so every site-* utility restyles
+ * itself per storefront without hardcoded colors in components.
+ */
+@theme inline {
+    --color-site-bg: var(--site-bg);
+    --color-site-surface: var(--site-surface);
+    --color-site-accent: var(--site-accent);
+    --color-site-accent-strong: var(--site-accent-strong);
+    --color-site-on-accent: var(--site-on-accent);
+    --color-site-text: var(--site-text);
+    --color-site-muted: var(--site-muted);
+    --color-site-cream: var(--site-cream);
+
+    --font-site-display: var(--site-font-display);
+    --font-site-body: var(--site-font-body);
+}
+
+:root {
+    --background: oklch(1 0 0);
+    --foreground: oklch(0.145 0 0);
+    --card: oklch(1 0 0);
+    --card-foreground: oklch(0.145 0 0);
+    --popover: oklch(1 0 0);
+    --popover-foreground: oklch(0.145 0 0);
+    --primary: oklch(0.205 0 0);
+    --primary-foreground: oklch(0.985 0 0);
+    --secondary: oklch(0.97 0 0);
+    --secondary-foreground: oklch(0.205 0 0);
+    --muted: oklch(0.97 0 0);
+    --muted-foreground: oklch(0.556 0 0);
+    --accent: oklch(0.97 0 0);
+    --accent-foreground: oklch(0.205 0 0);
+    --destructive: oklch(0.577 0.245 27.325);
+    --destructive-foreground: oklch(0.577 0.245 27.325);
+    --border: oklch(0.922 0 0);
+    --input: oklch(0.922 0 0);
+    --ring: oklch(0.87 0 0);
+    --chart-1: oklch(0.646 0.222 41.116);
+    --chart-2: oklch(0.6 0.118 184.704);
+    --chart-3: oklch(0.398 0.07 227.392);
+    --chart-4: oklch(0.828 0.189 84.429);
+    --chart-5: oklch(0.769 0.188 70.08);
+    --radius: 0.625rem;
+
+    /* Admin shell on the dashboard's slate palette: white sidebar,
+       slate-600 nav text, slate-900 active/hover ink, slate-200 borders. */
+    --sidebar: oklch(1 0 0);
+    --sidebar-foreground: oklch(0.446 0.043 257.281);
+    --sidebar-primary: oklch(0.208 0.042 265.755);
+    --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
+    --sidebar-accent: oklch(0.968 0.007 247.896);
+    --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
+    --sidebar-border: oklch(0.929 0.013 255.508);
+    --sidebar-ring: oklch(0.554 0.046 257.417);
+
+    /* Neutral storefront defaults, overridden per site by the public layout. */
+    --site-bg: #ffffff;
+    --site-surface: #fafafa;
+    --site-accent: #525252;
+    --site-accent-strong: #404040;
+    --site-on-accent: #ffffff;
+    --site-text: #1c1c1a;
+    --site-muted: #737373;
+    --site-cream: #f5f5f4;
+    --site-font-display: ui-serif, Georgia, Cambria, 'Times New Roman', serif;
+    --site-font-body: ui-sans-serif, system-ui, sans-serif;
+}
+
+.dark {
+    --background: oklch(0.145 0 0);
+    --foreground: oklch(0.985 0 0);
+    --card: oklch(0.145 0 0);
+    --card-foreground: oklch(0.985 0 0);
+    --popover: oklch(0.145 0 0);
+    --popover-foreground: oklch(0.985 0 0);
+    --primary: oklch(0.985 0 0);
+    --primary-foreground: oklch(0.205 0 0);
+    --secondary: oklch(0.269 0 0);
+    --secondary-foreground: oklch(0.985 0 0);
+    --muted: oklch(0.269 0 0);
+    --muted-foreground: oklch(0.708 0 0);
+    --accent: oklch(0.269 0 0);
+    --accent-foreground: oklch(0.985 0 0);
+    --destructive: oklch(0.396 0.141 25.723);
+    --destructive-foreground: oklch(0.637 0.237 25.331);
+    --border: oklch(0.269 0 0);
+    --input: oklch(0.269 0 0);
+    --ring: oklch(0.439 0 0);
+    --chart-1: oklch(0.488 0.243 264.376);
+    --chart-2: oklch(0.696 0.17 162.48);
+    --chart-3: oklch(0.769 0.188 70.08);
+    --chart-4: oklch(0.627 0.265 303.9);
+    --chart-5: oklch(0.645 0.246 16.439);
+    /* Dark admin shell on slate: slate-900 sidebar, slate-400 nav text,
+       slate-800 hover/active surfaces, slate-800 borders. */
+    --sidebar: oklch(0.208 0.042 265.755);
+    --sidebar-foreground: oklch(0.704 0.04 256.788);
+    --sidebar-primary: oklch(0.968 0.007 247.896);
+    --sidebar-primary-foreground: oklch(0.208 0.042 265.755);
+    --sidebar-accent: oklch(0.279 0.041 260.031);
+    --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
+    --sidebar-border: oklch(0.279 0.041 260.031);
+    --sidebar-ring: oklch(0.704 0.04 256.788);
+}
+
+@layer base {
+    * {
+        @apply border-border outline-ring/50;
+    }
+
+    body {
+        @apply bg-background text-foreground;
+    }
+}
+
+/*
+ * Site-wide custom scrollbar: a slim 8px rounded thumb on a transparent
+ * track. Neutral slate tokens read on light and dark palettes alike; the
+ * .dark shell switches to deeper slate so the thumb never disappears on
+ * light-on-dark surfaces. Firefox gets the scrollbar-color pair.
+ */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    border-radius: 9999px;
+    background: #cbd5e1;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+
+html {
+    scrollbar-width: thin;
+    scrollbar-color: #cbd5e1 transparent;
+}
+
+.dark ::-webkit-scrollbar-thumb,
+html.dark::-webkit-scrollbar-thumb {
+    background: #475569;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover,
+html.dark::-webkit-scrollbar-thumb:hover {
+    background: #64748b;
+}
+
+.dark {
+    scrollbar-color: #475569 transparent;
+}
+
+/*
+ * Storefront motion utilities. Keyframes are guarded by
+ * prefers-reduced-motion so animations only run for visitors who allow
+ * motion; transitions remain for state clarity.
+ */
+@media (prefers-reduced-motion: no-preference) {
+    /* Hero plate: cross-fade + rotate-in when the selected dish changes. */
+    @keyframes site-plate-in {
+        from {
+            opacity: 0;
+            transform: rotate(-10deg) scale(0.94);
+        }
+        to {
+            opacity: 1;
+            transform: rotate(0deg) scale(1);
+        }
+    }
+
+    .site-plate-in {
+        animation: site-plate-in 0.5s ease-out both;
+    }
+
+    /* Onyx Table hero: slow editorial cross-fade when the featured dish
+       changes (no rotation — the panel stays still, only opacity moves). */
+    @keyframes site-cross-fade {
+        from {
+            opacity: 0;
+        }
+        to {
+            opacity: 1;
+        }
+    }
+
+    .site-cross-fade {
+        animation: site-cross-fade 0.7s ease-out both;
+    }
+
+    /* Sunny Crate: gentle bounce when hovering tray slots. */
+    @keyframes site-bob {
+        0%,
+        100% {
+            transform: translateY(0);
+        }
+        50% {
+            transform: translateY(-4px);
+        }
+    }
+
+    .site-bob:hover {
+        animation: site-bob 0.5s ease-in-out;
+    }
+}
